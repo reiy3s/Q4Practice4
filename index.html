@@ -29,7 +29,7 @@
 
     <script>
 
-        let attempt_count = 0;
+        let attempt_counter = 0;
 
         function authenticate(){
 
@@ -41,7 +41,7 @@
             while (attempt_counter < 3) {
                 if (username === "yawnzznn" && pwd === "mikmik") {
                     alert(granted);
-                    attempt_count = 0; // reset attempts after successful login
+                    attempt_counter = 0; // reset attempts after successful login
                     document.getElementById("display").innerHTML = "";
                     window.location.href = "dashboard.html"; //for the project
 
@@ -50,9 +50,10 @@
 
             else {
 
-                attempt_count++;
+                attempt_counter++;
+                
                 document.getElementById("display").innerHTML =
-                "Incorrect username and/or password. Attempt " + attempt_count + " of 3 ";
+                "Incorrect username and/or password. Attempt " + attempt_counter + " of 3 ";
                 break; // stop loop for this click
 
                 }
@@ -60,10 +61,9 @@
 
             if (attempt_counter >= 3) {
                 alert(denied);
+
                 document.getElementById("loginBTN").disabled = true; // disable button
             }
-}
-
         }
 
     </script>
