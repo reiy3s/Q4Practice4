@@ -18,9 +18,55 @@
             <br>
             <input type="password" id="pw" class="form-control" placeholder="Enter password here" required>
             <br>
+
+        <p id="display"></p>
+
+        <input type="button" name="button" id="loginBTN" value="Login" class="btn btn-info rounded-5" onclick="authenticate()">
+
+        <input type="reset" name="reset" id="cancel" value="Cancel" class="btn btn-info rounded-5">
+
     </form>
 
-    <input type="button" name="button" id="loginBTN" value="Login" class="btn btn-info rounded-5" onclick="authenticate()">
+    <script>
+
+        let attempt_count = 0;
+
+        function authenticate(){
+
+            let username = document.getElementById("user").value;
+            let pwd = document.getElementById("pw").value;
+            let granted = "Welcome " + username + "!";
+            let denied = "Access denied. Account locked after 3 attempts!";
+
+            while (attempt_counter < 3) {
+                if (username === "yawnzznn" && pwd === "mikmik") {
+                    alert(granted);
+                    attempt_count = 0; // reset attempts after successful login
+                    document.getElementById("display").innerHTML = "";
+                    window.location.href = "dashboard.html"; //for the project
+
+                    break; // stop loop
+                }  
+
+            else {
+
+                attempt_count++;
+                document.getElementById("display").innerHTML =
+                "Incorrect username and/or password. Attempt " + attempt_count + " of 3 ";
+                break; // stop loop for this click
+
+                }
+            }
+
+            if (attempt_counter >= 3) {
+                alert(denied);
+                document.getElementById("loginBTN").disabled = true; // disable button
+            }
+}
+
+        }
+
+    </script>
     
 </body>
 </html>
